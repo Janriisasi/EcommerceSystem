@@ -1,0 +1,73 @@
+CREATE DATABASE ecommerce_db;
+USE ecommerce_db;
+
+CREATE TABLE users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    password VARCHAR(50) NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    address TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (username, email, password, full_name, phone, address) VALUES
+('john_doe', 'john@email.com', 'pass123', 'John Doe', '09123456789', '123 Main St, Manila'),
+('jane_smith', 'jane@email.com', 'pass456', 'Jane Smith', '09234567890', '456 Oak Ave, Quezon City'),
+('bob_jones', 'bob@email.com', 'pass789', 'Bob Jones', '09345678901', '789 Pine Rd, Makati'),
+('alice_wong', 'alice@email.com', 'alice123', 'Alice Wong', '09456789012', '321 Elm St, Pasig'),
+('charlie_tan', 'charlie@email.com', 'charlie456', 'Charlie Tan', '09567890123', '654 Maple Dr, Taguig'),
+('diana_cruz', 'diana@email.com', 'diana789', 'Diana Cruz', '09678901234', '987 Cedar Ln, Mandaluyong'),
+('evan_reyes', 'evan@email.com', 'evan123', 'Evan Reyes', '09789012345', '147 Birch Ct, Pasay'),
+('fiona_santos', 'fiona@email.com', 'fiona456', 'Fiona Santos', '09890123456', '258 Walnut St, Paranaque'),
+('george_lim', 'george@email.com', 'george789', 'George Lim', '09901234567', '369 Ash Ave, Las Pinas'),
+('hannah_garcia', 'hannah@email.com', 'hannah123', 'Hannah Garcia', '09012345678', '741 Spruce Rd, Muntinlupa');
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(100) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    stock_quantity INT NOT NULL,
+    description TEXT NOT NULL,
+    supplier VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO products (product_name, category, price, stock_quantity, description, supplier) VALUES
+('Laptop Dell Inspiron', 'Electronics', 35000.00, 25, 'High performance laptop with 16GB RAM', 'Dell Philippines'),
+('iPhone 14 Pro', 'Electronics', 65000.00, 15, 'Latest Apple smartphone with A16 chip', 'Apple Store'),
+('Samsung Smart TV 55"', 'Electronics', 45000.00, 10, '4K UHD Smart TV with HDR', 'Samsung Electronics'),
+('Nike Air Max Shoes', 'Fashion', 5500.00, 50, 'Comfortable running shoes for men', 'Nike Store'),
+('Adidas Track Pants', 'Fashion', 2500.00, 40, 'Sports track pants for training', 'Adidas Philippines'),
+('Sony Headphones WH-1000XM5', 'Electronics', 18000.00, 20, 'Noise cancelling wireless headphones', 'Sony Center'),
+('Office Chair Ergonomic', 'Furniture', 8500.00, 30, 'Adjustable office chair with lumbar support', 'Office Depot'),
+('Gaming Mouse Logitech', 'Electronics', 3500.00, 60, 'RGB gaming mouse with programmable buttons', 'Logitech'),
+('Coffee Maker Breville', 'Appliances', 12000.00, 15, 'Automatic coffee maker with grinder', 'Breville Home'),
+('Backpack North Face', 'Fashion', 4500.00, 35, 'Durable travel backpack 30L capacity', 'North Face Store');
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    order_status VARCHAR(50) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+INSERT INTO orders (user_id, product_id, quantity, total_price, order_status, payment_method) VALUES
+(1, 1, 1, 35000.00, 'Delivered', 'Credit Card'),
+(2, 4, 2, 11000.00, 'Shipped', 'Cash on Delivery'),
+(3, 2, 1, 65000.00, 'Processing', 'Debit Card'),
+(4, 5, 3, 7500.00, 'Delivered', 'GCash'),
+(5, 3, 1, 45000.00, 'Cancelled', 'PayMaya'),
+(6, 6, 1, 18000.00, 'Delivered', 'Credit Card'),
+(7, 8, 2, 7000.00, 'Shipped', 'Cash on Delivery'),
+(8, 7, 1, 8500.00, 'Processing', 'Bank Transfer'),
+(9, 9, 1, 12000.00, 'Delivered', 'Credit Card'),
+(10, 10, 2, 9000.00, 'Shipped', 'GCash');
